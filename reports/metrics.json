@@ -1,14 +1,14 @@
 {
-  "test_loss": 0.021969384451707204,
+  "test_loss": 0.2803704878544514,
   "test_metrics": {
-    "f1": 1.0,
-    "precision": 1.0,
-    "recall": 1.0,
-    "roc_auc": 1.0
+    "f1": 0.8653295128939829,
+    "precision": 0.8579545454545454,
+    "recall": 0.8728323699421965,
+    "roc_auc": 0.9839023371081961
   },
-  "best_val_f1": 1.0,
-  "input_dim": 394,
-  "train_samples": 840,
-  "val_samples": 120,
-  "test_samples": 240
+  "best_val_f1": 0.7875647668393783,
+  "input_dim": 1663,
+  "train_samples": 12516,
+  "val_samples": 1788,
+  "test_samples": 3576
 }
