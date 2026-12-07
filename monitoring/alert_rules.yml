@@ -1,0 +1,20 @@
+groups:
+  - name: fake_job_detection_alerts
+    rules:
+      - alert: HighPredictionLatency
+        expr: histogram_quantile(0.95, rate(prediction_latency_seconds_bucket[5m])) > 0.5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High P95 prediction latency on Fake Job Detection API"
+          description: "95th percentile prediction latency exceeded 500ms for 2 minutes."
+
+      - alert: HighFraudRateSpike
+        expr: rate(fraudulent_predictions_total[5m]) > 0.5
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Unusual spike in fraudulent job predictions"
+          description: "Fraudulent prediction rate spiked above threshold; check for data drift or spam wave."
