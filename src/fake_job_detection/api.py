@@ -87,10 +87,26 @@ class BatchPredictionResponse(BaseModel):
 predictor_state: dict[str, FakeJobPredictor | None] = {"predictor": None}
 
 
+def _ensure_model_artifacts() -> None:
+    """Train default model artifacts automatically if missing on a fresh clone."""
+    if MODEL_PATH.exists() and PREPROCESSOR_PATH.exists():
+        return
+    logger.warning("Model artifacts missing; running quick bootstrap training so the API is ready.")
+    from hydra import compose, initialize_config_dir
+
+    from fake_job_detection.train import run_training
+
+    config_dir = str((Path(__file__).resolve().parents[2] / "configs").resolve())
+    with initialize_config_dir(version_base=None, config_dir=config_dir):
+        cfg = compose(config_name="config")
+    run_training(cfg)
+
+
 def get_predictor() -> FakeJobPredictor:
     """Lazily load predictor if not already initialized."""
     predictor = predictor_state.get("predictor")
     if predictor is None:
+        _ensure_model_artifacts()
         if not MODEL_PATH.exists() or not PREPROCESSOR_PATH.exists():
             raise HTTPException(
                 status_code=503,
