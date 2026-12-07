@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Data & model artifacts (keep directory structure)
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.parquet
+data/processed/*.joblib
+models/*.pt
+models/*.joblib
+!data/**/.gitkeep
+!models/.gitkeep
+
+# Logs & outputs
+outputs/
+multirun/
+logs/
+*.log
+wandb/
+mlruns/
+monitoring/*.html
+monitoring/*.json
+monitoring/predictions.jsonl
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
