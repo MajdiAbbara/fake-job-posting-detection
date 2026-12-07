@@ -1,0 +1,18 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/fake-job-api:$COMMIT_SHA"
+      - "-f"
+      - "dockerfiles/api.dockerfile"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/fake-job-api:$COMMIT_SHA"
+
+substitutions:
+  _REGION: europe-west1
+  _REPO: mlops-repo
