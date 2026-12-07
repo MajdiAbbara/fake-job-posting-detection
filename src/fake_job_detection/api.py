@@ -149,7 +149,7 @@ app = FastAPI(
 @app.get("/", include_in_schema=False)
 def frontend() -> FileResponse:
     """Serve the interactive web frontend."""
-    return FileResponse(STATIC_INDEX_PATH)
+    return FileResponse(STATIC_INDEX_PATH, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/health")
