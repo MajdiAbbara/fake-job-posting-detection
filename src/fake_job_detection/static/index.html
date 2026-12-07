@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Job Posting Detection System</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --danger: #ef4444;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 920px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 1.65rem; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-left: 14px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .nav-links a:hover { color: var(--text); border-color: var(--primary); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .presets {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #334155; color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 82px; resize: vertical; }
+    .checks {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      cursor: pointer;
+      margin: 0;
+    }
+    #resultCard { display: none; }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .badge-fake { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid var(--danger); }
+    .badge-real { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid var(--success); }
+    .bar-bg {
+      height: 12px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Fake Job Posting Detection System</h1>
+        <div class="subtitle">PyTorch + Hydra + FastAPI + Prometheus + Evidently MLOps Pipeline</div>
+      </div>
+      <div class="nav-links">
+        <a href="/docs" target="_blank">API Docs</a>
+        <a href="/metrics" target="_blank">Prometheus Metrics</a>
+        <a href="/health" target="_blank">Health</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="presets">
+        <button type="button" class="btn btn-secondary" onclick="loadRealExample()">Load Real Job Example</button>
+        <button type="button" class="btn btn-secondary" onclick="loadFakeExample()">Load Fake Job Example</button>
+      </div>
+
+      <form id="predictForm">
+        <div class="grid">
+          <div>
+            <label for="title">Job Title *</label>
+            <input type="text" id="title" required placeholder="e.g. Backend Python Developer" />
+          </div>
+          <div>
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="e.g. TR, 34, Istanbul" />
+          </div>
+          <div>
+            <label for="salary_range">Salary Range</label>
+            <input type="text" id="salary_range" placeholder="e.g. 60000-90000" />
+          </div>
+          <div>
+            <label for="employment_type">Employment Type</label>
+            <select id="employment_type">
+              <option value="Full-time">Full-time</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Contract">Contract</option>
+              <option value="Temporary">Temporary</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label for="company_profile">Company Profile</label>
+          <textarea id="company_profile" placeholder="Short description about the hiring company..."></textarea>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label for="description">Job Description *</label>
+          <textarea id="description" required placeholder="Responsibilities, role details..."></textarea>
+        </div>
+
+        <div class="grid" style="margin-top: 14px;">
+          <div>
+            <label for="requirements">Requirements</label>
+            <textarea id="requirements" placeholder="Skills, degree, years of experience..."></textarea>
+          </div>
+          <div>
+            <label for="benefits">Benefits</label>
+            <textarea id="benefits" placeholder="Health insurance, remote flexibility..."></textarea>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" id="telecommuting" /> Remote / Telecommuting</label>
+          <label><input type="checkbox" id="has_company_logo" checked /> Has Company Logo</label>
+          <label><input type="checkbox" id="has_questions" /> Has Screening Questions</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submitBtn">Analyze Job Posting</button>
+      </form>
+    </div>
+
+    <div class="card" id="resultCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <span style="color:var(--muted); font-size:0.88rem;">Prediction Result:</span><br />
+          <strong id="probText" style="font-size:1.35rem;"></strong>
+        </div>
+        <span id="labelBadge" class="badge"></span>
+      </div>
+      <div class="bar-bg">
+        <div id="probBar" class="bar-fill"></div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Team: Mecdi Abbara (230504544) &amp; Eye Khatabi (240504556)
+    </div>
+  </div>
+
+  <script>
+    function loadRealExample() {
+      document.getElementById("title").value = "Backend Python Developer";
+      document.getElementById("location").value = "TR, 34, Istanbul";
+      document.getElementById("salary_range").value = "60000-85000";
+      document.getElementById("employment_type").value = "Full-time";
+      document.getElementById("company_profile").value = "Established technology company building enterprise cloud software since 2014.";
+      document.getElementById("description").value = "Collaborate with cross-functional engineering teams to design, test, and deploy scalable APIs and data pipelines.";
+      document.getElementById("requirements").value = "Bachelor degree in CS or related field, 2+ years Python and SQL experience.";
+      document.getElementById("benefits").value = "Health insurance, paid annual leave, learning budget.";
+      document.getElementById("telecommuting").checked = false;
+      document.getElementById("has_company_logo").checked = true;
+      document.getElementById("has_questions").checked = true;
+    }
+
+    function loadFakeExample() {
+      document.getElementById("title").value = "Work From Home Data Entry Clerk - Earn $500/Day";
+      document.getElementById("location").value = "US, NY, New York";
+      document.getElementById("salary_range").value = "90000-180000";
+      document.getElementById("employment_type").value = "Part-time";
+      document.getElementById("company_profile").value = "";
+      document.getElementById("description").value = "Earn up to $4500 weekly working only 2 hours a day from home! No interview needed. Send bank details to register.";
+      document.getElementById("requirements").value = "No prior experience. Must have personal bank account and smartphone.";
+      document.getElementById("benefits").value = "High weekly cash payout, flexible hours, instant bonus.";
+      document.getElementById("telecommuting").checked = true;
+      document.getElementById("has_company_logo").checked = false;
+      document.getElementById("has_questions").checked = false;
+    }
+
+    document.getElementById("predictForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Analyzing...";
+
+      const payload = {
+        title: document.getElementById("title").value,
+        location: document.getElementById("location").value,
+        salary_range: document.getElementById("salary_range").value,
+        employment_type: document.getElementById("employment_type").value,
+        company_profile: document.getElementById("company_profile").value,
+        description: document.getElementById("description").value,
+        requirements: document.getElementById("requirements").value,
+        benefits: document.getElementById("benefits").value,
+        telecommuting: document.getElementById("telecommuting").checked ? 1 : 0,
+        has_company_logo: document.getElementById("has_company_logo").checked ? 1 : 0,
+        has_questions: document.getElementById("has_questions").checked ? 1 : 0
+      };
+
+      try {
+        const res = await fetch("/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Prediction failed");
+
+        const pct = (data.fraud_probability * 100).toFixed(1);
+        document.getElementById("probText").textContent = `Fraud Risk: ${pct}%`;
+        const badge = document.getElementById("labelBadge");
+        const bar = document.getElementById("probBar");
+
+        if (data.is_fraudulent) {
+          badge.textContent = "FAKE JOB POSTING";
+          badge.className = "badge badge-fake";
+          bar.style.background = "#ef4444";
+        } else {
+          badge.textContent = "REAL JOB POSTING";
+          badge.className = "badge badge-real";
+          bar.style.background = "#22c55e";
+        }
+        bar.style.width = `${pct}%`;
+        document.getElementById("resultCard").style.display = "block";
+      } catch (err) {
+        alert("Error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyze Job Posting";
+      }
+    });
+
+    loadRealExample();
+  </script>
+</body>
+</html>
