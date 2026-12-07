@@ -10,6 +10,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Response
+from fastapi.responses import FileResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel, Field
 
@@ -20,6 +21,7 @@ logger = logging.getLogger(__name__)
 MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/model.pt"))
 PREPROCESSOR_PATH = Path(os.getenv("PREPROCESSOR_PATH", "models/preprocessor.joblib"))
 PREDICTION_LOG_PATH = Path(os.getenv("PREDICTION_LOG_PATH", "monitoring/predictions.jsonl"))
+STATIC_INDEX_PATH = Path(__file__).parent / "static" / "index.html"
 
 REQUEST_COUNTER = Counter(
     "prediction_requests_total",
@@ -126,6 +128,12 @@ app = FastAPI(
     version="0.1.0",
     lifespan=lifespan,
 )
+
+
+@app.get("/", include_in_schema=False)
+def frontend() -> FileResponse:
+    """Serve the interactive web frontend."""
+    return FileResponse(STATIC_INDEX_PATH)
 
 
 @app.get("/health")

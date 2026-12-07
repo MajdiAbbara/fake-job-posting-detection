@@ -275,4 +275,4 @@ Our main challenges were: (1) handling class imbalance in fraudulent job posting
 >
 > _Recommended length: 0-200 words._
 
-We implemented a `docker-compose.yml` stack combining the FastAPI inference container with a live Prometheus server and preconfigured alert rules (`monitoring/alert_rules.yml`), plus a deterministic synthetic fallback dataset generator so the full training, testing, and API pipeline can be verified immediately upon cloning.
+We built an interactive web frontend (`src/fake_job_detection/static/index.html`) served directly by FastAPI at `/` with one-click real/fake job presets and a visual fraud-risk gauge, plus a `docker-compose.yml` stack combining the FastAPI container with a live Prometheus server and alert rules (`monitoring/alert_rules.yml`), and a deterministic fallback dataset generator so the pipeline runs immediately upon cloning.
