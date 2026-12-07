@@ -1,0 +1,14 @@
+{
+  "test_loss": 0.021969384451707204,
+  "test_metrics": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "roc_auc": 1.0
+  },
+  "best_val_f1": 1.0,
+  "input_dim": 394,
+  "train_samples": 840,
+  "val_samples": 120,
+  "test_samples": 240
+}
