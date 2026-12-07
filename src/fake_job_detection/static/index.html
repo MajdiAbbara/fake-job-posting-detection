@@ -25,7 +25,7 @@
       line-height: 1.5;
     }
     .container {
-      max-width: 920px;
+      max-width: 780px;
       margin: 36px auto;
       padding: 0 20px;
     }
@@ -37,13 +37,13 @@
       gap: 12px;
       margin-bottom: 24px;
     }
-    h1 { margin: 0; font-size: 1.65rem; }
-    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
-      margin-left: 14px;
+      font-size: 0.85rem;
+      margin-left: 10px;
       padding: 6px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -71,18 +71,18 @@
       cursor: pointer;
       transition: 0.15s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-secondary { background: #334155; color: var(--text); }
     .btn-secondary:hover { background: #475569; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
     label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -93,15 +93,29 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-family: inherit;
     }
-    textarea { min-height: 82px; resize: vertical; }
+    textarea { min-height: 110px; resize: vertical; }
+    details {
+      margin: 16px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    summary:hover { color: var(--text); }
     .checks {
       display: flex;
-      gap: 22px;
+      gap: 20px;
       flex-wrap: wrap;
-      margin: 16px 0;
+      margin: 14px 0;
     }
     .checks label {
       display: flex;
@@ -129,91 +143,86 @@
       margin-top: 10px;
       border: 1px solid var(--border);
     }
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-    .footer-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.82rem;
-      margin-top: 12px;
-    }
+    .bar-fill { height: 100%; width: 0%; transition: width 0.3s ease; }
+    .footer-note { text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 12px; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div>
-        <h1>Fake Job Posting Detection System</h1>
-        <div class="subtitle">PyTorch + Hydra + FastAPI + Prometheus + Evidently MLOps Pipeline</div>
+        <h1>Fake Job Posting Detection</h1>
+        <div class="subtitle">Paste any job title and description to check fraud risk instantly</div>
       </div>
       <div class="nav-links">
         <a href="/docs" target="_blank">API Docs</a>
-        <a href="/metrics" target="_blank">Prometheus Metrics</a>
-        <a href="/health" target="_blank">Health</a>
+        <a href="/metrics" target="_blank">Metrics</a>
       </div>
     </header>
 
     <div class="card">
       <div class="presets">
-        <button type="button" class="btn btn-secondary" onclick="loadRealExample()">Load Real Job Example</button>
-        <button type="button" class="btn btn-secondary" onclick="loadFakeExample()">Load Fake Job Example</button>
+        <button type="button" class="btn btn-secondary" onclick="loadRealExample()">Try Real Job Example</button>
+        <button type="button" class="btn btn-secondary" onclick="loadFakeExample()">Try Fake Job Example</button>
+        <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
       </div>
 
       <form id="predictForm">
-        <div class="grid">
-          <div>
-            <label for="title">Job Title *</label>
-            <input type="text" id="title" required placeholder="e.g. Backend Python Developer" />
-          </div>
-          <div>
-            <label for="location">Location</label>
-            <input type="text" id="location" placeholder="e.g. TR, 34, Istanbul" />
-          </div>
-          <div>
-            <label for="salary_range">Salary Range</label>
-            <input type="text" id="salary_range" placeholder="e.g. 60000-90000" />
-          </div>
-          <div>
-            <label for="employment_type">Employment Type</label>
-            <select id="employment_type">
-              <option value="Full-time">Full-time</option>
-              <option value="Part-time">Part-time</option>
-              <option value="Contract">Contract</option>
-              <option value="Temporary">Temporary</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
+        <div>
+          <label for="title">Job Title *</label>
+          <input type="text" id="title" required placeholder="e.g. Backend Python Developer" />
         </div>
 
         <div style="margin-top: 14px;">
-          <label for="company_profile">Company Profile</label>
-          <textarea id="company_profile" placeholder="Short description about the hiring company..."></textarea>
-        </div>
-
-        <div style="margin-top: 14px;">
-          <label for="description">Job Description *</label>
-          <textarea id="description" required placeholder="Responsibilities, role details..."></textarea>
-        </div>
-
-        <div class="grid" style="margin-top: 14px;">
-          <div>
-            <label for="requirements">Requirements</label>
-            <textarea id="requirements" placeholder="Skills, degree, years of experience..."></textarea>
-          </div>
-          <div>
-            <label for="benefits">Benefits</label>
-            <textarea id="benefits" placeholder="Health insurance, remote flexibility..."></textarea>
-          </div>
+          <label for="description">Paste Full Job Posting Text / Description *</label>
+          <textarea id="description" required placeholder="Paste the job posting text here (description, requirements, salary, etc.)..."></textarea>
         </div>
 
         <div class="checks">
-          <label><input type="checkbox" id="telecommuting" /> Remote / Telecommuting</label>
-          <label><input type="checkbox" id="has_company_logo" checked /> Has Company Logo</label>
-          <label><input type="checkbox" id="has_questions" /> Has Screening Questions</label>
+          <label><input type="checkbox" id="has_company_logo" checked /> Verified Company Logo</label>
+          <label><input type="checkbox" id="telecommuting" /> Remote / Work From Home</label>
         </div>
+
+        <details>
+          <summary>Optional: Extra Metadata Fields (Location, Salary, Company Profile...)</summary>
+          <div class="grid" style="margin-top: 14px;">
+            <div>
+              <label for="location">Location</label>
+              <input type="text" id="location" placeholder="e.g. TR, 34, Istanbul" />
+            </div>
+            <div>
+              <label for="salary_range">Salary Range</label>
+              <input type="text" id="salary_range" placeholder="e.g. 60000-90000" />
+            </div>
+            <div>
+              <label for="employment_type">Employment Type</label>
+              <select id="employment_type">
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Temporary">Temporary</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <label for="company_profile">Company Profile</label>
+            <textarea id="company_profile" style="min-height: 64px;" placeholder="Optional company overview..."></textarea>
+          </div>
+          <div class="grid" style="margin-top: 12px;">
+            <div>
+              <label for="requirements">Requirements</label>
+              <textarea id="requirements" style="min-height: 64px;" placeholder="Optional requirements..."></textarea>
+            </div>
+            <div>
+              <label for="benefits">Benefits</label>
+              <textarea id="benefits" style="min-height: 64px;" placeholder="Optional benefits..."></textarea>
+            </div>
+          </div>
+          <div class="checks" style="margin-bottom: 0;">
+            <label><input type="checkbox" id="has_questions" /> Has Screening Questions</label>
+          </div>
+        </details>
 
         <button type="submit" class="btn btn-primary" id="submitBtn">Analyze Job Posting</button>
       </form>
@@ -238,29 +247,34 @@
   </div>
 
   <script>
+    function clearForm() {
+      document.getElementById("predictForm").reset();
+      document.getElementById("resultCard").style.display = "none";
+    }
+
     function loadRealExample() {
-      document.getElementById("title").value = "Backend Python Developer";
-      document.getElementById("location").value = "TR, 34, Istanbul";
-      document.getElementById("salary_range").value = "60000-85000";
+      document.getElementById("title").value = "Talent Sourcer (6 months fixed-term contract)";
+      document.getElementById("location").value = "GB, LND, London";
+      document.getElementById("salary_range").value = "";
       document.getElementById("employment_type").value = "Full-time";
-      document.getElementById("company_profile").value = "Established technology company building enterprise cloud software since 2014.";
-      document.getElementById("description").value = "Collaborate with cross-functional engineering teams to design, test, and deploy scalable APIs and data pipelines.";
-      document.getElementById("requirements").value = "Bachelor degree in CS or related field, 2+ years Python and SQL experience.";
-      document.getElementById("benefits").value = "Health insurance, paid annual leave, learning budget.";
+      document.getElementById("company_profile").value = "Want to build a 21st century financial service? We are convinced that there is a need for innovation in financial services.";
+      document.getElementById("description").value = "TransferWise is the clever new way to move money between countries. Co-founded by Skype's first employee and backed by experienced innovators. Proven track record in sourcing across marketing and banking.";
+      document.getElementById("requirements").value = "Strong knowledge of internet sourcing and building a candidate pipeline.";
+      document.getElementById("benefits").value = "Join one of Europe's fastest-growing fintech startups.";
       document.getElementById("telecommuting").checked = false;
       document.getElementById("has_company_logo").checked = true;
-      document.getElementById("has_questions").checked = true;
+      document.getElementById("has_questions").checked = false;
     }
 
     function loadFakeExample() {
       document.getElementById("title").value = "Work From Home Data Entry Clerk - Earn $500/Day";
-      document.getElementById("location").value = "US, NY, New York";
+      document.getElementById("location").value = "US, CA, Los Angeles";
       document.getElementById("salary_range").value = "90000-180000";
-      document.getElementById("employment_type").value = "Part-time";
+      document.getElementById("employment_type").value = "Full-time";
       document.getElementById("company_profile").value = "";
-      document.getElementById("description").value = "Earn up to $4500 weekly working only 2 hours a day from home! No interview needed. Send bank details to register.";
-      document.getElementById("requirements").value = "No prior experience. Must have personal bank account and smartphone.";
-      document.getElementById("benefits").value = "High weekly cash payout, flexible hours, instant bonus.";
+      document.getElementById("description").value = "Earn up to $4500 weekly working only 2 hours a day from home! No interview needed. Send bank details to register and receive immediate payout.";
+      document.getElementById("requirements").value = "No prior experience. Must have personal bank account.";
+      document.getElementById("benefits").value = "High weekly cash payout, instant bonus.";
       document.getElementById("telecommuting").checked = true;
       document.getElementById("has_company_logo").checked = false;
       document.getElementById("has_questions").checked = false;
