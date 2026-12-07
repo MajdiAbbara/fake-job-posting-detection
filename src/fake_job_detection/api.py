@@ -57,11 +57,11 @@ class JobPostingRequest(BaseModel):
     telecommuting: int = Field(default=0, ge=0, le=1)
     has_company_logo: int = Field(default=1, ge=0, le=1)
     has_questions: int = Field(default=0, ge=0, le=1)
-    employment_type: str = Field(default="Full-time")
-    required_experience: str = Field(default="Mid-Senior level")
-    required_education: str = Field(default="Bachelor's Degree")
-    industry: str = Field(default="Information Technology and Services")
-    function: str = Field(default="Information Technology")
+    employment_type: str = Field(default="")
+    required_experience: str = Field(default="")
+    required_education: str = Field(default="")
+    industry: str = Field(default="")
+    function: str = Field(default="")
 
 
 class PredictionResponse(BaseModel):
