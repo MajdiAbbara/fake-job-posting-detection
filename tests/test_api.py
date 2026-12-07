@@ -45,6 +45,10 @@ def test_health_and_predict_endpoints(tmp_path: Path, monkeypatch) -> None:
     api.predictor_state["predictor"] = None
 
     client = TestClient(api.app)
+    ui_resp = client.get("/")
+    assert ui_resp.status_code == 200
+    assert "Fake Job Posting Detection System" in ui_resp.text
+
     health_resp = client.get("/health")
     assert health_resp.status_code == 200
     assert health_resp.json()["status"] == "ok"
